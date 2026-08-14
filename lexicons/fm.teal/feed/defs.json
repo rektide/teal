@@ -91,6 +91,88 @@
           "description": "The MusicBrainz artist ID URI, formatted as mbid:<uuid>"
         }
       }
+    },
+    "stationSnapshot": {
+      "type": "object",
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Canonical URI identifying the station."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 256,
+          "maxGraphemes": 2560,
+          "description": "Complete default display label for the station."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 256,
+          "maxGraphemes": 2560,
+          "description": "Proper name of the station."
+        },
+        "callSign": {
+          "type": "string",
+          "maxLength": 32,
+          "maxGraphemes": 320,
+          "description": "Broadcast callsign assigned to the station."
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 256,
+          "maxGraphemes": 2560,
+          "description": "Exact phrase the station uses to identify itself."
+        },
+        "frequencyHz": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Broadcast carrier frequency in integer hertz."
+        },
+        "band": {
+          "type": "string",
+          "knownValues": ["FM", "AM", "DAB", "HD"],
+          "description": "Broadcast band."
+        },
+        "identifiers": {
+          "type": "array",
+          "minLength": 1,
+          "items": {
+            "type": "ref",
+            "ref": "#externalIdentifier"
+          },
+          "description": "Identifiers assigned by external authorities or services."
+        }
+      }
+    },
+    "externalIdentifier": {
+      "type": "object",
+      "required": ["authorityUri", "value"],
+      "properties": {
+        "authorityUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Canonical URI identifying the assigning authority."
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "maxGraphemes": 2560,
+          "description": "Identifier value within the authority's namespace."
+        },
+        "kind": {
+          "type": "string",
+          "knownValues": ["slug", "callSign", "facilityId"],
+          "description": "Kind of identifier."
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "URI for the identified resource when one exists."
+        }
+      }
     }
   }
 }
