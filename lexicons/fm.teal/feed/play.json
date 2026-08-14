@@ -81,6 +81,11 @@
             "format": "uri",
             "description": "The canonical URI identifying the listening surface or music service."
           },
+          "station": {
+            "type": "ref",
+            "ref": "fm.teal.feed.defs#stationSnapshot",
+            "description": "The broadcast station that selected the track."
+          },
           "submissionClientAgent": {
             "type": "string",
             "maxLength": 256,
